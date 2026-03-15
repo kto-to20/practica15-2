@@ -1,249 +1,211 @@
-# IoT DevOps Deployment with Docker Compose
+# CI/CD Pipeline for OpenHAB IoT System
 
-## Project Description
+# CI/CD Pipeline для IoT системи OpenHAB
 
-This project demonstrates the deployment of an IoT platform using DevOps principles and containerization technologies.
+---
 
-The system is deployed using **Docker Compose**, which allows automated startup and management of multiple services required for an IoT ecosystem.
+# 🇬🇧 English Version
 
-The stack includes:
+## Project Overview
 
-* OpenHAB – IoT platform and automation hub
-* MQTT (Mosquitto) – messaging protocol for IoT devices
-* InfluxDB – time-series database for sensor data
-* Grafana – data visualization and monitoring
+This project implements a **CI/CD pipeline for OpenHAB configuration** using **GitHub Actions**.
+The pipeline automatically validates configuration files and checks Docker Compose configuration after every push to the repository.
 
-The deployment can be executed with a single command, which automatically starts all services.
+---
+
+## Technologies Used
+
+* OpenHAB 4
+* Docker Compose
+* Git
+* GitHub
+* GitHub Actions (CI/CD)
 
 ---
 
 ## System Architecture
 
-The IoT platform consists of multiple containers connected through a Docker network.
+The system includes the following components:
 
-```
-Docker Network
-│
-├── OpenHAB
-├── MQTT Broker (Mosquitto)
-├── InfluxDB
-└── Grafana
-```
+* **OpenHAB** – IoT automation platform
+* **Docker Compose** – container orchestration
+* **GitHub Repository** – configuration storage
+* **GitHub Actions** – CI/CD automation
 
-Each service runs in its own container and communicates through the internal Docker network.
+The pipeline automatically runs after every commit to the `main` branch.
 
 ---
 
 ## Project Structure
 
 ```
-project/
+Pract1/
 
+.github/
+ └ workflows/
+     └ pipeline.yml
+
+openhab_addons/
 openhab_conf/
 openhab_userdata/
-openhab_addons/
-
-docker-compose.yaml
 
 scripts/
-backup.sh
-restore.sh
 
-.env.example
-
+docker-compose.yaml
 README.md
 ```
 
 ---
 
-## Deployment
+## CI/CD Pipeline
 
-To start the system run:
+The pipeline contains two main stages.
+
+### Configuration Validation
+
+Checks OpenHAB configuration files:
+
+* `.items`
+* `.rules`
+* `.sitemap`
+
+This stage helps detect configuration errors.
+
+---
+
+### Docker Configuration Validation
+
+Docker Compose configuration is validated using:
+
+```
+docker compose config
+```
+
+This ensures that the Docker stack configuration is correct.
+
+---
+
+## Running the System
+
+The OpenHAB system is deployed using Docker Compose.
 
 ```
 docker compose up -d
 ```
 
-Docker will automatically download the required images and start all containers.
+After starting the containers, the OpenHAB interface is available at:
 
----
-
-## Running Services
-
-After deployment the following services will be available:
-
-OpenHAB
+```
 http://localhost:8080
-
-Grafana
-http://localhost:3000
-
-MQTT Broker
-localhost:1883
-
-InfluxDB
-localhost:8086
+```
 
 ---
 
-## Backup and Restore
+## Result
 
-The project includes simple scripts for system backup and restore.
-
-Backup:
-
-```
-scripts/backup.sh
-```
-
-Restore:
-
-```
-scripts/restore.sh
-```
-
-These scripts allow saving and restoring OpenHAB configuration and data.
+A CI/CD pipeline for an IoT system based on OpenHAB was implemented.
+The pipeline automatically validates configuration files and improves reliability of deployment.
 
 ---
 
-## DevOps Features
-
-This project demonstrates several DevOps concepts:
-
-* Containerized IoT infrastructure
-* Automated deployment using Docker Compose
-* Multi-container architecture
-* Persistent data volumes
-* Backup and restore scripts
-* Reproducible system deployment
-
----
-
-## Conclusion
-
-The implemented solution demonstrates how DevOps tools can simplify the deployment and management of IoT platforms. Using Docker Compose enables fast and automated infrastructure setup.
-
----
-
-# DevOps розгортання IoT системи за допомогою Docker Compose
+# 🇺🇦 Українська версія
 
 ## Опис проєкту
 
-Цей проєкт демонструє розгортання IoT платформи з використанням принципів DevOps та контейнеризації.
+У цьому проєкті реалізовано **CI/CD pipeline для конфігурації OpenHAB** з використанням **GitHub Actions**.
+Pipeline автоматично перевіряє конфігураційні файли та Docker Compose після кожного push у репозиторій.
 
-Система розгортається за допомогою **Docker Compose**, що дозволяє автоматично запускати та керувати декількома сервісами, необхідними для роботи IoT екосистеми.
+---
 
-До стеку входять:
+## Використані технології
 
-* OpenHAB – платформа для автоматизації IoT
-* MQTT (Mosquitto) – протокол обміну повідомленнями для IoT пристроїв
-* InfluxDB – база даних часових рядів для сенсорних даних
-* Grafana – система візуалізації та моніторингу
-
-Вся система запускається однією командою.
+* OpenHAB 4
+* Docker Compose
+* Git
+* GitHub
+* GitHub Actions
 
 ---
 
 ## Архітектура системи
 
-IoT система складається з декількох контейнерів, які працюють у спільній Docker мережі.
+Система складається з таких компонентів:
 
-```
-Docker Network
-│
-├── OpenHAB
-├── MQTT Broker (Mosquitto)
-├── InfluxDB
-└── Grafana
-```
+* **OpenHAB** — платформа автоматизації IoT
+* **Docker Compose** — контейнеризація сервісів
+* **GitHub Repository** — зберігання конфігурації
+* **GitHub Actions** — автоматизація CI/CD
 
-Кожен сервіс працює у власному контейнері та взаємодіє через внутрішню Docker мережу.
+Pipeline автоматично запускається після кожного commit у гілку `main`.
 
 ---
 
 ## Структура проєкту
 
 ```
-project/
+Pract1/
 
+.github/
+ └ workflows/
+     └ pipeline.yml
+
+openhab_addons/
 openhab_conf/
 openhab_userdata/
-openhab_addons/
-
-docker-compose.yaml
 
 scripts/
-backup.sh
-restore.sh
 
-.env.example
-
+docker-compose.yaml
 README.md
 ```
 
 ---
 
-## Розгортання системи
+## CI/CD Pipeline
 
-Для запуску системи потрібно виконати команду:
+Pipeline складається з двох основних етапів.
+
+### Перевірка конфігурації
+
+Перевіряються конфігураційні файли OpenHAB:
+
+* `.items`
+* `.rules`
+* `.sitemap`
+
+Це дозволяє виявити помилки конфігурації.
+
+---
+
+### Перевірка Docker конфігурації
+
+Конфігурація Docker Compose перевіряється командою:
+
+```
+docker compose config
+```
+
+Це дозволяє перевірити коректність docker-stack.
+
+---
+
+## Запуск системи
+
+Система OpenHAB запускається за допомогою Docker Compose:
 
 ```
 docker compose up -d
 ```
 
-Docker автоматично завантажить необхідні образи та запустить всі сервіси.
+Після запуску веб-інтерфейс доступний за адресою:
 
----
-
-## Доступні сервіси
-
-OpenHAB
+```
 http://localhost:8080
-
-Grafana
-http://localhost:3000
-
-MQTT Broker
-localhost:1883
-
-InfluxDB
-localhost:8086
+```
 
 ---
 
-## Резервне копіювання
+## Результат
 
-У проєкті реалізовано прості скрипти для резервного копіювання та відновлення системи.
-
-Backup:
-
-```
-scripts/backup.sh
-```
-
-Restore:
-
-```
-scripts/restore.sh
-```
-
-Ці скрипти дозволяють зберігати та відновлювати конфігурацію OpenHAB.
-
----
-
-## DevOps можливості
-
-У цьому проєкті реалізовані наступні DevOps підходи:
-
-* контейнеризація IoT інфраструктури
-* автоматизоване розгортання через Docker Compose
-* мультиконтейнерна архітектура
-* збереження даних у volumes
-* резервне копіювання
-* повторюване розгортання системи
-
----
-
-## Висновок
-
-Ця робота демонструє, як DevOps інструменти можуть спростити розгортання та управління IoT платформами. Docker Compose дозволяє швидко розгорнути повну IoT інфраструктуру однією командою.
+Було реалізовано CI/CD pipeline для IoT системи на базі OpenHAB.
+Pipeline автоматично перевіряє конфігурацію та підвищує надійність розгортання системи.
