@@ -1,0 +1,17 @@
+# OpenHAB runtime files
+openhab_userdata/cache/
+openhab_userdata/tmp/
+openhab_userdata/logs/
+openhab_userdata/
+openhab_addons/
+
+# Backups
+openhab_userdata/backup/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker volumes
+grafana-data
+influx-data
